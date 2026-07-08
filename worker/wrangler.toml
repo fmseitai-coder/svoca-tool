@@ -1,0 +1,6 @@
+name = "svoca-analyzer"
+main = "worker.js"
+compatibility_date = "2026-07-01"
+
+# APIキーは secret で設定する(このファイルに書かない):
+#   wrangler secret put ANTHROPIC_API_KEY

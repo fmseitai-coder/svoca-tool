@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SVOCA 英文構造アナライザー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>SVOCA 英文構造アナライザー</h1>
+    <p>英文を貼り付けて「分析」を押すと、文の骨格(S・V・O・C・A)を色分けして表示します。</p>
+  </header>
+
+  <div id="toolbar">
+    <button id="analyze" type="button">分析 →</button>
+    <fieldset>
+      <legend>表示</legend>
+      <label><input type="radio" name="linemode" value="split" checked> 1文ごとに改行</label>
+      <label><input type="radio" name="linemode" value="original"> 元の改行のまま</label>
+      <label><input type="checkbox" id="popup-toggle" checked> 文型ポップアップ</label>
+    </fieldset>
+  </div>
+  <div id="progress" hidden><div></div></div>
+
+  <main>
+    <section aria-label="入力">
+      <div class="pane-head">
+        <h2>英文を入力</h2>
+      </div>
+      <textarea id="source" placeholder="ここに英文を貼り付けてください。&#10;例: The man who lives next door has been working in Tokyo since 2010."></textarea>
+    </section>
+
+    <div class="divider" id="divider-left" title="ドラッグで幅を調整"></div>
+
+    <section aria-label="分析結果">
+      <div class="pane-head">
+        <h2>分析結果 <small>(凡例を押すとその要素のハイライトを消せます)</small></h2>
+        <div id="legend">
+          <button type="button" data-role="S" class="role-S">S 主語</button>
+          <button type="button" data-role="V" class="role-V">V 動詞</button>
+          <button type="button" data-role="O" class="role-O">O 目的語</button>
+          <button type="button" data-role="O1" class="role-O1">O1 〜に</button>
+          <button type="button" data-role="O2" class="role-O2">O2 〜を</button>
+          <button type="button" data-role="C" class="role-C">C 補語</button>
+          <button type="button" data-role="A" class="role-A">A 必須副詞句</button>
+          <button type="button" data-role="CONN" class="role-CONN">つなぎ言葉</button>
+          <button type="button" id="toggle-all">全部消す</button>
+          <button type="button" id="copy-shot">📷 分析結果をスクショ</button>
+        </div>
+      </div>
+      <div id="result">
+        <p class="placeholder">ここに結果が表示されます。</p>
+      </div>
+    </section>
+
+    <div class="divider" id="divider-right" title="ドラッグで幅を調整"></div>
+
+    <section aria-label="日本語訳">
+      <div class="pane-head">
+        <h2>日本語訳 <small>(クリックで1文ずつ答え合わせ)</small></h2>
+        <div id="trans-tools">
+          <button type="button" id="reveal-all">全部見せる</button>
+        </div>
+      </div>
+      <div id="translation">
+        <p class="placeholder">分析すると和訳が(ぼかして)表示されます。</p>
+      </div>
+    </section>
+  </main>
+
+  <details id="specials" open>
+    <summary>特殊構文リスト — 主語が見えない・語順が変わる10パターン(該当する文が来ると点灯します)</summary>
+    <ol id="special-list"></ol>
+  </details>
+
+  <div id="tooltip" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="analyze.js"></script>
+</body>
+</html>

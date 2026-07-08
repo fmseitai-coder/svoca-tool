@@ -1,0 +1,13 @@
+# APIキー・シークレット(絶対にコミットしない)
+Anthropic_API.txt
+Resend_API.txt
+*.env
+.env.local
+
+# Cloudflare / wrangler のローカルキャッシュ
+.wrangler/
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

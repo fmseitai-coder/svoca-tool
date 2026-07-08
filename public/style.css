@@ -1,0 +1,389 @@
+:root {
+  --bg: #121212;
+  --panel: #1e1e1e;
+  --ink: #e0e0e0;
+  --muted: #909090;
+  --line: #383838;
+  --accent: #4a9eff;
+  --error: #ff8080;
+  --radius: 8px;
+  --gap: 16px;
+  --hl-s: #224466;
+  --hl-v: #663333;
+  --hl-o: #336633;
+  --hl-o1: #447744;
+  --hl-o2: #224422;
+  --hl-c: #885522;
+  --hl-a: #555555;
+  --hl-conn: #663377;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Hiragino Sans", "Meiryo", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+header {
+  padding: var(--gap) calc(var(--gap) * 2);
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+h2 small {
+  font-weight: normal;
+  font-size: 0.75rem;
+}
+
+header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+#toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(var(--gap) * 2);
+  padding: 8px calc(var(--gap) * 2);
+  border-bottom: 1px solid var(--line);
+}
+
+/* 分析中のインジケーター(ツールバー直下を流れるバー) */
+#progress {
+  height: 3px;
+  overflow: hidden;
+}
+
+#progress div {
+  width: 30%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  animation: progress 1.2s ease-in-out infinite;
+}
+
+@keyframes progress {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 6px 1fr 6px 1fr;
+  /* 1行目=見出し(3窓で高さ共有)、2行目=窓。これで窓の上端・下端がそろう */
+  grid-template-rows: auto 1fr;
+  gap: var(--gap);
+  padding: var(--gap) calc(var(--gap) * 2);
+  min-height: 70vh;
+}
+
+section {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  min-width: 0;
+}
+
+.pane-head {
+  align-self: end;
+}
+
+.divider {
+  grid-row: span 2;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  cursor: col-resize;
+}
+
+.divider:hover,
+.divider.dragging {
+  background: var(--accent);
+}
+
+textarea {
+  min-height: 400px;
+  padding: var(--gap);
+  font: inherit;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent;
+}
+
+button {
+  padding: 10px 24px;
+  font: inherit;
+  font-weight: bold;
+  color: var(--bg);
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+button:disabled {
+  background: var(--muted);
+  cursor: wait;
+}
+
+fieldset {
+  display: flex;
+  gap: var(--gap);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+fieldset label {
+  cursor: pointer;
+}
+
+#legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+#legend button {
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: var(--ink);
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+#legend button.off {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+#legend #toggle-all,
+#legend #copy-shot {
+  background: transparent;
+  border-color: var(--muted);
+  color: var(--muted);
+}
+
+#result,
+#translation {
+  min-height: 400px;
+  padding: var(--gap);
+  font-size: 1.05rem;
+  line-height: 2;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+#result p,
+#translation p {
+  margin: 0 0 0.6em;
+}
+
+#result .placeholder,
+#translation .placeholder {
+  color: var(--muted);
+}
+
+#result .error {
+  color: var(--error);
+}
+
+/* ===== 和訳窓 ===== */
+
+#trans-tools button {
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+}
+
+.tr {
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tr.masked {
+  filter: blur(6px);
+  user-select: none;
+}
+
+/* 英文⇔和文の文単位の連動ハイライト */
+.hover-sync {
+  background: var(--line);
+}
+
+/* 文型の色分け(凡例と結果表示で共用) */
+.role-S    { background: var(--hl-s); }
+.role-V    { background: var(--hl-v); }
+.role-O    { background: var(--hl-o); }
+.role-O1   { background: var(--hl-o1); }
+.role-O2   { background: var(--hl-o2); }
+.role-C    { background: var(--hl-c); }
+.role-A    { background: var(--hl-a); }
+.role-CONN { background: var(--hl-conn); }
+
+/* 結果内のハイライトは角丸+左右の余白で隣とくっつかないように */
+#result [data-role] {
+  padding: 0 3px;
+  margin: 0 1px;
+  border-radius: 4px;
+}
+
+/* 凡例トグルで要素ごとにハイライトを消す */
+#result.hide-S    .role-S,
+#result.hide-V    .role-V,
+#result.hide-O    .role-O,
+#result.hide-O1   .role-O1,
+#result.hide-O2   .role-O2,
+#result.hide-C    .role-C,
+#result.hide-A    .role-A,
+#result.hide-CONN .role-CONN {
+  background: transparent;
+}
+
+.sentence {
+  border-radius: 4px;
+}
+
+/* 本文中の [※n] 参照マーカー */
+.ref {
+  padding: 0 5px;
+  margin: 0 2px;
+  font-size: 0.7em;
+  font-weight: normal;
+  vertical-align: super;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ===== 特殊構文リスト ===== */
+
+#specials {
+  padding: var(--gap) calc(var(--gap) * 2);
+  border-top: 1px solid var(--line);
+}
+
+#specials summary {
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+#special-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 8px;
+  margin: var(--gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#special-list li {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  opacity: 0.45;
+  cursor: pointer;
+}
+
+#special-list li.lit {
+  opacity: 1;
+  border-color: var(--accent);
+  background: var(--panel);
+}
+
+#special-list .num {
+  margin-right: 6px;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+#special-list .desc {
+  display: block;
+  color: var(--muted);
+}
+
+/* クリックで飛んだ先を「ピコーン」と光らせる */
+.flash {
+  animation: flash 1.2s ease-out;
+}
+
+@keyframes flash {
+  0%   { box-shadow: 0 0 0 3px var(--accent); }
+  100% { box-shadow: 0 0 0 3px transparent; }
+}
+
+.sentence:hover {
+  outline: 1px dashed var(--accent);
+}
+
+#tooltip {
+  position: fixed;
+  max-width: 320px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: #333333;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  pointer-events: none;
+  z-index: 10;
+}
+
+#tooltip strong {
+  color: var(--accent);
+}
+
+#tooltip .role-line {
+  display: block;
+  width: fit-content;
+  margin-bottom: 4px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
